@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "name": "ar.com.elimperio/site",
+  "title": "El Imperio",
+  "description": "Información del sitio El Imperio y su sistema de premios.",
+  "version": "1.0.0",
+  "websiteUrl": "https://elimperio.com.ar/",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://elimperio.com.ar/api/mcp" }
+  ],
+  "capabilities": { "tools": { "listChanged": false } }
+}

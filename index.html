@@ -3,7 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mi Web — Sistema de Premios</title>
+  <title>El Imperio — Sistema de Premios</title>
+  <meta name="description" content="Leé notas, juntá XP, rascá scratch cards y ganá premios reales en El Imperio." />
+  <link rel="alternate" type="text/markdown" href="/index.md" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "El Imperio",
+    "url": "https://elimperio.com.ar/",
+    "email": "CONTACTO@elimperio.com.ar",
+    "telephone": "+540000000000",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "CALLE 000",
+      "addressLocality": "CIUDAD",
+      "addressRegion": "PROVINCIA",
+      "postalCode": "0000",
+      "addressCountry": "AR"
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
 
@@ -811,6 +831,34 @@ function renderRanking() {
 render();
 initScratch();
 renderWheel();
+</script>
+<footer style="text-align:center;padding:32px 16px;font-size:13px;color:var(--muted)">
+  <a href="/about.html">Acerca de</a> ·
+  <a href="mailto:CONTACTO@elimperio.com.ar">CONTACTO@elimperio.com.ar</a> ·
+  <a href="tel:+540000000000">+54 0 000 000 0000</a>
+</footer>
+<script>
+// WebMCP: expose tools to in-browser agents
+if (navigator.modelContext && navigator.modelContext.registerTool) {
+  navigator.modelContext.registerTool({
+    name: 'get_progress',
+    description: 'Devuelve el progreso del usuario: XP, racha, nivel y premios ganados.',
+    inputSchema: { type: 'object', properties: {} },
+    async execute() {
+      const lv = typeof getLevel === 'function' ? getLevel(state.xp) : null;
+      return { content: [{ type: 'text', text: JSON.stringify({ xp: state.xp, streak: state.streak, level: lv && lv.name, prizes: state.prizes.length }) }] };
+    }
+  });
+  navigator.modelContext.registerTool({
+    name: 'show_tab',
+    description: 'Cambia a una pestaña de la página (por ejemplo: scratch, ranking).',
+    inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] },
+    async execute({ id }) {
+      showTab(id);
+      return { content: [{ type: 'text', text: 'ok' }] };
+    }
+  });
+}
 </script>
 </body>
 </html>

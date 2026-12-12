@@ -1,0 +1,14 @@
+# El Imperio
+
+> Sitio de noticias con sistema de premios: cada nota leída desbloquea una scratch card, XP, rachas y chances de ganar premios reales.
+
+## Páginas
+
+- [Inicio](https://elimperio.com.ar/): progreso, scratch card, ruleta y ranking
+- [Inicio en Markdown](https://elimperio.com.ar/index.md): versión liviana para agentes
+- [Acerca de](https://elimperio.com.ar/about.html): quiénes somos y cómo contactarnos
+
+## API
+
+- [Game API](https://elimperio.com.ar/api/game): endpoint del sistema de gamificación
+- [MCP Server Card](https://elimperio.com.ar/.well-known/mcp/server-card.json): descripción del servidor MCP
